@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import BuiltByBadge from "@/components/BuiltByBadge";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-black text-[#F5F5F7] selection:bg-[#0A84FF]/30 selection:text-white">
-        {children}
+        <div className="flex-1">{children}</div>
+        <BuiltByBadge />
       </body>
     </html>
   );
